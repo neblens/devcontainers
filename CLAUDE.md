@@ -15,7 +15,7 @@
 - A pull request changes features or images, never both, `scripts/check-pr-scope.sh` enforces it.
 - `devcontainer-lock.json` is generated, never edited by hand.
 - Feature and spec documentation goes through context7 or [containers.dev](https://containers.dev/implementors/json_reference/), never the model's memory.
-- A Claude Code plugin is added in `.claude/settings.json`, `extraKnownMarketplaces` then `enabledPlugins`, and installed by `post-create.sh` on rebuild.
+- A Claude Code plugin is added in `.claude/settings.json`, `extraKnownMarketplaces` then `enabledPlugins`, and installed by the `claude-code-feature` `post-create.sh` on rebuild.
 
 # Pitfalls
 

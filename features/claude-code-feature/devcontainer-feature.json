@@ -1,10 +1,11 @@
 {
 	"id": "claude-code-feature",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "Claude Code",
 	"containerEnv": {
 		"PATH": "${PATH}:/home/code/.local/bin"
 	},
+	"postCreateCommand": "/usr/local/share/claude-code-feature/post-create.sh",
 	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
 	"mounts": [
 		{

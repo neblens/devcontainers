@@ -1,11 +1,10 @@
 {
 	"id": "gh-feature",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "GitHub CLI",
 	"dependsOn": {
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
-	"postCreateCommand": "/usr/local/share/gh-feature/post-create.sh",
 	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
 	"mounts": [
 		{

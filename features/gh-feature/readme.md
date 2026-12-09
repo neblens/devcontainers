@@ -4,15 +4,14 @@ Installs the GitHub CLI (via the `github-cli` feature).
 
 ## Logging in
 
-The first time a project's container starts, log in and hand git the token:
+The first time a project's container starts, log in:
 
 ```sh
 gh auth login
-gh auth setup-git
 ```
 
-`gh auth setup-git` writes to `~/.gitconfig`, which a rebuild loses.
-The login itself is kept, so each later create runs `gh auth setup-git` again on its own, and git keeps pushing and pulling with the gh token.
+The image's system git config already hands git the gh token for `github.com` and `gist.github.com`.
+`~/.gitconfig` is left to the Dev Containers extension, which copies the host's when it is absent.
 
 A project with several accounts picks the active one with `gh auth switch`, the choice is kept with the login.
 

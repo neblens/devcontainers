@@ -2,6 +2,8 @@
 
 set -e
 
+install -D -m 755 post-create.sh /usr/local/share/claude-code-feature/post-create.sh
+
 CLAUDE_PATH="/home/${_REMOTE_USER}/.claude"
 
 # Created before the volume mounts, so it lands with the user's ownership.
