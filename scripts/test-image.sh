@@ -35,6 +35,7 @@ else
 fi
 check "runs as code" sh -c '[ "$(id -un)" = code ]'
 check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
+check "git aliases" grep -q "alias g=git" /home/code/.zshrc
 check "claude" claude --version
 check "gh" gh --version
 case "$image" in go | go-astro) check "go" go version ;; esac

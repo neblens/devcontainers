@@ -5,6 +5,7 @@ Debian trixie slim with the `code` user, UID 1000, zsh and the common tools from
 The image metadata also carries:
 
 - `remoteUser: code`;
+- a `postCreateCommand` that adds the git aliases `g`, `a` (`git add -p`), `s` (`git status`) and `d` (`git diff`) to `~/.zshrc`;
 - the `remoteEnv` that re-asserts `PATH`, forwards `CONTEXT7_API_KEY` and drops the host sockets and credential helpers;
 - the VS Code settings that keep host git and Docker credentials out.
 
