@@ -1,6 +1,6 @@
 {
 	"id": "playwright-feature",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Playwright",
 	"description": "The system libraries for Playwright browsers, and Chromium installed on start, used with node-feature.",
 	"dependsOn": {

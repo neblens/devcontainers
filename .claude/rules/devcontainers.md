@@ -24,9 +24,9 @@ paths:
 
 - Runs as root at build time, starts with `set -e`.
 - Cannot read the feature's `containerEnv`, written after every install layer: a value it needs is repeated, with a comment.
-- The remote user comes from `$_CONTAINER_USER`, never hardcoded.
+- The remote user comes from `$_REMOTE_USER`, never hardcoded.
 - Creates and `chown`s every mount target, so the volume lands with the user's ownership.
-- Runs user-level installs with `su - "$_CONTAINER_USER"`.
+- Runs user-level installs with `su - "$_REMOTE_USER"`.
 
 ## Volumes
 

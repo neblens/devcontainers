@@ -1,6 +1,6 @@
 {
 	"id": "node-feature",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Node.js and pnpm",
 	"description": "The official node feature, with pnpm, a shared PNPM_HOME and pnpm install on create.",
 	"dependsOn": {
