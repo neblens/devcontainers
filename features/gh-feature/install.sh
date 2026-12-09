@@ -2,7 +2,11 @@
 
 set -e
 
-install -D -m 755 post-create.sh /usr/local/share/gh-feature/post-create.sh
+# System config, so ~/.gitconfig stays absent until the Dev Containers extension copies the host's.
+for host in github.com gist.github.com; do
+	git config --system --replace-all "credential.https://$host.helper" ''
+	git config --system --add "credential.https://$host.helper" '!gh auth git-credential'
+done
 
 GH_CONFIG_PATH="/home/${_REMOTE_USER}/.config/gh"
 
