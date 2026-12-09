@@ -1,0 +1,10 @@
+{
+	"name": "Node.js",
+	"image": "ghcr.io/neblens/devcontainers/base:latest",
+	"remoteEnv": {
+		"PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/node_modules/.bin"
+	},
+	"features": {
+		"../../../features/node-feature": {}
+	}
+}

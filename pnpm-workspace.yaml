@@ -1,0 +1,11 @@
+storeDir: node_modules/.pnpm-store
+
+catalog:
+  "@biomejs/biome": 2.6.9
+  "@devcontainers/cli": 0.92.0
+
+catalogMode: strict
+
+minimumReleaseAge: 4320
+
+trustPolicy: no-downgrade

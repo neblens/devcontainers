@@ -1,0 +1,21 @@
+{
+	"id": "claude-code-feature",
+	"version": "1.0.0",
+	"name": "Claude Code",
+	"containerEnv": {
+		"PATH": "${PATH}:/home/code/.local/bin"
+	},
+	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "devcontainers-shared-claude",
+			"target": "/home/code/.claude"
+		}
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": ["Anthropic.claude-code"]
+		}
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"name": "Neblens base",
+	"image": "debian:trixie-slim",
+	"containerEnv": {
+		"DEVCONTAINER": "true"
+	},
+	"remoteUser": "code",
+	"remoteEnv": {
+		// The login-shell env probe re-runs /etc/profile, which resets PATH.
+		"PATH": "${containerEnv:PATH}",
+		"CONTEXT7_API_KEY": "${localEnv:CONTEXT7_API_KEY}",
+		"SSH_AUTH_SOCK": null,
+		"GPG_AGENT_INFO": null,
+		"BROWSER": null,
+		"VSCODE_IPC_HOOK_CLI": null,
+		"VSCODE_GIT_IPC_HANDLE": null,
+		"GIT_ASKPASS": null,
+		"VSCODE_GIT_ASKPASS_MAIN": null,
+		"VSCODE_GIT_ASKPASS_NODE": null,
+		"VSCODE_GIT_ASKPASS_EXTRA_ARGS": null,
+		"REMOTE_CONTAINERS_IPC": null,
+		"REMOTE_CONTAINERS_SOCKETS": null,
+		"REMOTE_CONTAINERS_DISPLAY_SOCK": null,
+		"WAYLAND_DISPLAY": null
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"username": "code",
+			"installZsh": true,
+			"installOhMyZsh": true,
+			"installOhMyZshConfig": true,
+			"configureZshAsDefaultShell": true
+		},
+		"../../../features/claude-code-feature": {},
+		"../../../features/gh-feature": {}
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"dev.containers.dockerCredentialHelper": false,
+				"dev.containers.copyGitConfig": false
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "playwright-feature",
+	"version": "1.0.0",
+	"name": "Playwright",
+	"description": "The system libraries for Playwright browsers, and Chromium installed on start, used with node-feature.",
+	"dependsOn": {
+		"ghcr.io/postfinance/devcontainer-features/playwright-deps:1": {
+			"installChromiumDeps": true,
+			"installFirefoxDeps": true,
+			"installWebkitDeps": true
+		}
+	},
+	"postStartCommand": "/usr/local/share/playwright-feature/post-start.sh",
+	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "devcontainers-shared-playwright",
+			"target": "/home/code/.cache/ms-playwright"
+		}
+	]
+}
