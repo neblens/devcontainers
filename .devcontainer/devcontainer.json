@@ -1,10 +1,9 @@
 {
 	"name": "Neblens Devcontainers",
 	// The published node image carries the user, the environment, the features, their mounts and the settings.
-	"image": "ghcr.io/neblens/devcontainers/node:latest",
+	"image": "ghcr.io/neblens/devcontainers/node:26",
 	"workspaceFolder": "/workspaces/devcontainers",
 	"workspaceMount": "source=${localWorkspaceFolder},target=${containerWorkspaceFolder},type=bind,consistency=cached",
-	"postCreateCommand": "bash .devcontainer/post-create.sh",
 	"customizations": {
 		"vscode": {
 			"extensions": ["biomejs.biome"]

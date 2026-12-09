@@ -7,16 +7,20 @@ A project with an Astro site uses [`go-astro`](../go-astro/readme.md) instead.
 
 ```json
 {
-	"image": "ghcr.io/neblens/devcontainers/go:1.27"
+	"image": "ghcr.io/neblens/devcontainers/go:1-1.27"
 }
 ```
 
-| Tag, for example | Follows               |
-| :--------------- | :-------------------- |
-| `1.27`           | The latest Go 1.27    |
-| `1.27.5`         | Go 1.27.5             |
-| `sha-<commit>`   | The build of a commit |
-| `latest`         | The latest build      |
+| Tag, for example | Follows                                    |
+| :--------------- | :----------------------------------------- |
+| `1-1.27`         | Image 1, the latest Go 1.27                |
+| `1.2.3-1.27.5`   | Image 1.2.3, Go 1.27.5                     |
+| `1`, `1.2.3`     | The image version, whatever Go it ships    |
+| `1.27`, `1.27.5` | The Go version, whatever the image version |
+| `sha-<commit>`   | The build of a commit                      |
+| `latest`         | The latest build                           |
+
+The image version is in [`manifest.json`](manifest.json), its major changes on a breaking change.
 
 ## What is kept between rebuilds
 
@@ -37,4 +41,4 @@ devcontainer build --workspace-folder . \
   --image-name ghcr.io/neblens/devcontainers/go:latest
 ```
 
-It starts from `ghcr.io/neblens/devcontainers/base:latest`, build [`base`](../base/readme.md#build) first to test a change to it.
+It starts from `ghcr.io/neblens/devcontainers/base:1`, build [`base`](../base/readme.md#build) first to test a change to it.

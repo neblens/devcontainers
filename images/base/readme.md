@@ -5,6 +5,7 @@ Debian trixie slim with the `code` user, UID 1000, zsh and the common tools from
 The image metadata also carries:
 
 - `remoteUser: code`;
+- a `postCreateCommand` that adds the git aliases `g`, `a` (`git add -p`), `s` (`git status`) and `d` (`git diff`) to `~/.zshrc`;
 - the `remoteEnv` that re-asserts `PATH`, forwards `CONTEXT7_API_KEY` and drops the host sockets and credential helpers;
 - the VS Code settings that keep host git and Docker credentials out.
 
@@ -12,6 +13,11 @@ What each one keeps out, and what still gets through, is in [Security](../../REA
 
 A container built on it gets all of that without repeating it in its `devcontainer.json`.
 Languages come from features: `ghcr.io/devcontainers/features/go`, or this repository's `node-feature`.
+
+## Version
+
+Tagged `1`, `1.2`, `1.2.3` from the `version` in [`manifest.json`](manifest.json), plus `latest` and `sha-<commit>`.
+The other images start from `base:<major>`, a new major reaches them only when they move to it.
 
 ## Build
 

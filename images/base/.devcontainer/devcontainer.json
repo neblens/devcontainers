@@ -5,6 +5,7 @@
 		"DEVCONTAINER": "true"
 	},
 	"remoteUser": "code",
+	"postCreateCommand": "printf '%s\\n' \"alias g=git\" \"alias a='git add -p'\" \"alias s='git status'\" \"alias d='git diff'\" >>~/.zshrc",
 	"remoteEnv": {
 		// The login-shell env probe re-runs /etc/profile, which resets PATH.
 		"PATH": "${containerEnv:PATH}",
