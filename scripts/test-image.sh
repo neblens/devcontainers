@@ -15,26 +15,36 @@ status=0
 check() {
 	local name=$1
 	shift
-	if devcontainer exec --workspace-folder "$workspace" "$@" >/dev/null 2>&1; then
+	local output
+	if output=$(devcontainer exec --workspace-folder "$workspace" "$@" 2>&1); then
 		echo "ok   $image: $name"
 	else
 		echo "FAIL $image: $name"
+		echo "$output"
 		status=1
 	fi
 }
 
-check "runs as code, UID 1000" sh -c '[ "$(id -un)" = code ] && [ "$(id -u)" = 1000 ]'
+# devcontainer up gives code the host user's UID on Linux, the image's own UID is read without it.
+uid=$(docker run --rm "$ref" id -u code)
+if [ "$uid" = 1000 ]; then
+	echo "ok   $image: code has UID 1000 in the image"
+else
+	echo "FAIL $image: code has UID $uid in the image"
+	status=1
+fi
+check "runs as code" sh -c '[ "$(id -un)" = code ]'
 check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
 check "claude" claude --version
 check "gh" gh --version
-[ "$image" != go ] || check "go" go version
-# Every language image ships node-feature.
-[ "$image" = base ] || {
+case "$image" in go | go-astro) check "go" go version ;; esac
+case "$image" in node | go-astro)
 	check "node" node --version
 	check "pnpm" pnpm --version
 	check "PNPM_HOME" sh -c '[ "$PNPM_HOME" = /mnt/pnpm ]'
 	check "remoteEnv adds node_modules/.bin" sh -c 'echo "$PATH" | grep -q node_modules/.bin'
-}
+	;;
+esac
 
 docker ps -aq --filter "label=devcontainer.local_folder=$workspace" | xargs -r docker rm -f >/dev/null
 exit $status

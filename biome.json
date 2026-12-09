@@ -6,6 +6,6 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!.devcontainer/devcontainer-lock.json"]
+		"includes": ["**"]
 	}
 }

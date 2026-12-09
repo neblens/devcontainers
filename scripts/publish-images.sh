@@ -1,35 +1,24 @@
 #!/usr/bin/env bash
-# Builds every image for amd64 and arm64, pushes it under its commit, then tags it latest and with its language version.
+# Builds every image for the runner's architecture and pushes it as sha-<commit>-<arch>, merge-images.sh then joins the architectures.
+# Reuses the layers of the published image, unless NO_CACHE is true.
 
 set -euo pipefail
 
 registry="ghcr.io/${GITHUB_REPOSITORY,,}"
 sha="sha-${GITHUB_SHA::7}"
+arch=$(docker version -f '{{.Server.Arch}}')
 
-# base first: the other images start from base:latest.
+# Tagged locally as the published image, so the images that extend it find it: base first, then ls order, go before go-astro.
 for image in base $(ls images | grep -vx base); do
 	ref="$registry/$image"
+	cache=(--cache-from "type=registry,ref=$ref:latest")
+	[ "${NO_CACHE:-}" != true ] || cache=(--no-cache)
+
 	devcontainer build --workspace-folder . \
 		--config "images/$image/.devcontainer/devcontainer.json" \
-		--image-name "$ref:$sha" \
-		--platform linux/amd64,linux/arm64 \
-		--push
+		--image-name "$ref:latest" \
+		"${cache[@]}"
 
-	case "$image" in
-	go)
-		version=$(docker run --rm "$ref:$sha" go env GOVERSION)
-		version=${version#go}
-		tags="$version ${version%.*}"
-		;;
-	node)
-		version=$(docker run --rm "$ref:$sha" node --version)
-		version=${version#v}
-		tags="$version ${version%.*} ${version%%.*}"
-		;;
-	*) tags="" ;;
-	esac
-
-	args=()
-	for tag in latest $tags; do args+=(--tag "$ref:$tag"); done
-	docker buildx imagetools create "${args[@]}" "$ref:$sha"
+	docker tag "$ref:latest" "$ref:$sha-$arch"
+	docker push "$ref:$sha-$arch"
 done

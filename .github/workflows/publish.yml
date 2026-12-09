@@ -7,6 +7,9 @@ on:
       - "features/**"
       - "images/**"
       - ".github/workflows/publish.yml"
+  # Weekly, without layer cache, so upstream updates reach the images.
+  schedule:
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -35,24 +38,44 @@ jobs:
   images:
     # The images install the features published by the job above.
     needs: features
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        # Each architecture builds natively, no emulation.
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     permissions:
       packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
-      - uses: docker/setup-qemu-action@v4
-      - uses: docker/setup-buildx-action@v4
+      # The default docker builder, so the other images find the base built just before.
       - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm exec scripts/publish-images.sh
+        env:
+          NO_CACHE: ${{ github.event_name == 'schedule' }}
+
+  merge:
+    # Tags nothing unless both architectures built.
+    needs: images
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: scripts/merge-images.sh
 
   visibility:
-    needs: [features, images]
+    needs: [features, merge]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

@@ -37,8 +37,7 @@
 	"customizations": {
 		"vscode": {
 			"settings": {
-				"dev.containers.dockerCredentialHelper": false,
-				"dev.containers.copyGitConfig": false
+				"dev.containers.dockerCredentialHelper": false
 			}
 		}
 	}
