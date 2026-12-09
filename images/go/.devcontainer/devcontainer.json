@@ -1,6 +1,6 @@
 {
 	"name": "Go",
-	"image": "ghcr.io/neblens/devcontainers/base:latest",
+	"image": "ghcr.io/neblens/devcontainers/base:1",
 	"features": {
 		"ghcr.io/devcontainers/features/go:1": {
 			"version": "1.27"

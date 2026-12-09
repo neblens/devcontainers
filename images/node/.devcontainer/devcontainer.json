@@ -1,6 +1,6 @@
 {
 	"name": "Node.js",
-	"image": "ghcr.io/neblens/devcontainers/base:latest",
+	"image": "ghcr.io/neblens/devcontainers/base:1",
 	"remoteEnv": {
 		"PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/node_modules/.bin"
 	},

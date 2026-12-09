@@ -13,6 +13,11 @@ What each one keeps out, and what still gets through, is in [Security](../../REA
 A container built on it gets all of that without repeating it in its `devcontainer.json`.
 Languages come from features: `ghcr.io/devcontainers/features/go`, or this repository's `node-feature`.
 
+## Version
+
+Tagged `1`, `1.2`, `1.2.3` from the `version` in [`manifest.json`](manifest.json), plus `latest` and `sha-<commit>`.
+The other images start from `base:<major>`, a new major reaches them only when they move to it.
+
 ## Build
 
 [`publish.yml`](../../.github/workflows/publish.yml) builds it with the [Dev Container CLI](https://github.com/devcontainers/cli), which runs the features and writes the metadata label.

@@ -9,17 +9,21 @@ When the container is created, `pnpm install` runs if the repository has a `pack
 
 ```json
 {
-	"image": "ghcr.io/neblens/devcontainers/node:26"
+	"image": "ghcr.io/neblens/devcontainers/node:1-26"
 }
 ```
 
-| Tag, for example | Follows                  |
-| :--------------- | :----------------------- |
-| `26`             | The latest Node.js 26    |
-| `26.14`          | The latest Node.js 26.14 |
-| `26.14.0`        | Node.js 26.14.0          |
-| `sha-<commit>`   | The build of a commit    |
-| `latest`         | The latest build         |
+| Tag, for example         | Follows                                         |
+| :----------------------- | :---------------------------------------------- |
+| `1-26`                   | Image 1, the latest Node.js 26                  |
+| `1.2-26.14`              | Image 1.2, the latest Node.js 26.14             |
+| `1.2.3-26.14.0`          | Image 1.2.3, Node.js 26.14.0                    |
+| `1`, `1.2`, `1.2.3`      | The image version, whatever Node.js it ships    |
+| `26`, `26.14`, `26.14.0` | The Node.js version, whatever the image version |
+| `sha-<commit>`           | The build of a commit                           |
+| `latest`                 | The latest build                                |
+
+The image version is in [`manifest.json`](manifest.json), its major changes on a breaking change.
 
 ## What is kept between rebuilds
 
@@ -39,4 +43,4 @@ devcontainer build --workspace-folder . \
   --image-name ghcr.io/neblens/devcontainers/node:latest
 ```
 
-It starts from `ghcr.io/neblens/devcontainers/base:latest`, build [`base`](../base/readme.md#build) first to test a change to it.
+It starts from `ghcr.io/neblens/devcontainers/base:1`, build [`base`](../base/readme.md#build) first to test a change to it.

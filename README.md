@@ -38,9 +38,11 @@ A repository uses one in its `.devcontainer/devcontainer.json`:
 
 ```json
 {
-	"image": "ghcr.io/neblens/devcontainers/node:26"
+	"image": "ghcr.io/neblens/devcontainers/node:1-26"
 }
 ```
+
+`1` is the image's major version, `26` the Node.js major: the container gets new Node.js 26 releases and image fixes, never a breaking image change.
 
 The user, `remoteEnv`, volumes and extensions come with the image.
 In a project's first container, log in to GitHub once, see [`gh-feature`](features/gh-feature/readme.md#logging-in).
@@ -124,14 +126,20 @@ Every container reads and writes these volumes:
 [`publish.yml`](.github/workflows/publish.yml) runs on every push to `main` that touches `features/` or `images/`, every Monday, or by hand.
 
 - Features are published to `ghcr.io/neblens/devcontainers/<id>`, under the `version` of their `devcontainer-feature.json`.
-- Images are built natively on an amd64 and an arm64 runner, pushed as `sha-<commit>-<arch>`, then joined and tagged `latest`, `sha-<commit>` and the language version they ship:
+- Images are built natively on an amd64 and an arm64 runner, pushed as `sha-<commit>-<arch>`, then joined and tagged:
+  - `latest` and `sha-<commit>`;
+  - the image's `version`, from its `manifest.json`: `1.2.3`, `1.2`, `1`;
+  - the language version it ships;
+  - each image version joined to each language version: `1-26`, `1.2-26.14`, `1.2.3-26.14.0`, ...
 
-  | Image      | Tags, for example        |
-  | :--------- | :----------------------- |
-  | `go`       | `1.27.5`, `1.27`         |
-  | `go-astro` | `1.27.5`, `1.27`         |
-  | `node`     | `26.14.0`, `26.14`, `26` |
+  | Image      | Language tags, for example | Combined, for example    |
+  | :--------- | :------------------------- | :----------------------- |
+  | `go`       | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
+  | `go-astro` | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
+  | `node`     | `26.14.0`, `26.14`, `26`   | `1-26`, `1.2.3-26.14.0`  |
 
+- A pull request that changes an image raises its `version`, the `versions` job fails otherwise.
+- `sha-<commit>` is the only tag that never moves: the Monday build pushes upstream updates under the same version.
 - Image builds reuse the layers of the published `latest`, the Monday run builds without cache so upstream updates land.
 - Packages are public.
   GHCR creates a package as private, so each new package is made public once by hand: package settings, "Change visibility".
@@ -146,7 +154,7 @@ Every container reads and writes these volumes:
 
 A change to a feature is tested by rebuilding the container, "Dev Containers: Rebuild Container".
 
-On every pull request, [`test.yml`](.github/workflows/test.yml) runs `pnpm check`, validates the features, builds the images on amd64 and arm64 and runs [`scripts/test-image.sh`](scripts/test-image.sh) on each.
+On every pull request, [`test.yml`](.github/workflows/test.yml) runs `pnpm check`, checks that changed images raise their version, validates the features, builds the images on amd64 and arm64 and runs [`scripts/test-image.sh`](scripts/test-image.sh) on each.
 
 ## License
 
