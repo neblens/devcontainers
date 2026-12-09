@@ -17,7 +17,7 @@ paths:
 - `devcontainer-feature.json` is plain JSON, comments go in the `readme.md`.
 - A feature's `post-create.sh` is copied to `/usr/local/share/<id>/` by `install.sh` and named in `postCreateCommand`.
 - `installsAfter` lists `ghcr.io/devcontainers/features/common-utils:1`.
-- `dependsOn` names this repo's features as `../../../features/<id>`, resolved from the image's `devcontainer.json` folder, so the feature only works in an image.
+- `dependsOn` names this repo's features as `ghcr.io/neblens/devcontainers/<id>:1`.
 - Bump `version` in `devcontainer-feature.json` on every change, the published tags follow it.
 
 ## install.sh
@@ -39,5 +39,5 @@ paths:
 - An image is a `devcontainer.json` without a dockerfile.
 - What every container shares, user, `remoteEnv`, settings, goes in `images/base`.
 - Other images start from `ghcr.io/neblens/devcontainers/base:latest`.
-- An image references this repo's features as `../../../features/<id>`, so it ships the features of its own commit.
+- An image references this repo's features as `ghcr.io/neblens/devcontainers/<id>:1`: the CLI rejects a local one outside the workspace's `.devcontainer/`.
 - A new image gets a `case` in `scripts/publish-images.sh`, reading its language version from the built image, and one in `scripts/test-image.sh`.

@@ -5,6 +5,6 @@
 		"PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/node_modules/.bin"
 	},
 	"features": {
-		"../../../features/node-feature": {}
+		"ghcr.io/neblens/devcontainers/node-feature:1": {}
 	}
 }

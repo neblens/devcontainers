@@ -33,6 +33,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   images:
+    # The images install the features published by the job above.
+    needs: features
     runs-on: ubuntu-24.04
     permissions:
       packages: write

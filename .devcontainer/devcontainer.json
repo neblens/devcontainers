@@ -35,9 +35,9 @@
 			"installOhMyZshConfig": true,
 			"configureZshAsDefaultShell": true
 		},
-		"../features/claude-code-feature": {},
-		"../features/gh-feature": {},
-		"../features/node-feature": {}
+		"ghcr.io/neblens/devcontainers/claude-code-feature:1": {},
+		"ghcr.io/neblens/devcontainers/gh-feature:1": {},
+		"ghcr.io/neblens/devcontainers/node-feature:1": {}
 	},
 	"customizations": {
 		"vscode": {

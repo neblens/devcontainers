@@ -1,11 +1,11 @@
 {
 	"id": "astro-feature",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Astro",
 	"description": "The Astro and Biome VS Code extensions, for an Astro or Starlight site, with node-feature and playwright-feature.",
 	"dependsOn": {
-		"../../../features/node-feature": {},
-		"../../../features/playwright-feature": {}
+		"ghcr.io/neblens/devcontainers/node-feature:1": {},
+		"ghcr.io/neblens/devcontainers/playwright-feature:1": {}
 	},
 	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
 	"customizations": {
