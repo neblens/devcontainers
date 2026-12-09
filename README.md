@@ -27,11 +27,12 @@
 
 ## Images
 
-| Image                                                 | Adds                                                                                       |
-| :---------------------------------------------------- | :----------------------------------------------------------------------------------------- |
-| [`base`](images/base/readme.md)                       | Debian trixie slim, the `code` user, zsh, `remoteEnv`, `claude-code-feature`, `gh-feature` |
-| [`go`](images/go/.devcontainer/devcontainer.json)     | `base`, Go 1.27, `astro-feature`                                                           |
-| [`node`](images/node/.devcontainer/devcontainer.json) | `base`, `node-feature`                                                                     |
+| Image                                   | Adds                                                                                       |
+| :-------------------------------------- | :----------------------------------------------------------------------------------------- |
+| [`base`](images/base/readme.md)         | Debian trixie slim, the `code` user, zsh, `remoteEnv`, `claude-code-feature`, `gh-feature` |
+| [`go`](images/go/readme.md)             | `base`, Go 1.27                                                                            |
+| [`go-astro`](images/go-astro/readme.md) | `go`, `astro-feature`                                                                      |
+| [`node`](images/node/readme.md)         | `base`, `node-feature`                                                                     |
 
 A repository uses one in its `.devcontainer/devcontainer.json`:
 
@@ -59,18 +60,79 @@ volumes:
     name: devcontainers-shared-playwright
 ```
 
+## Security
+
+Claude Code runs in these containers with broad permissions, so the container keeps the host's credentials out of its reach.
+All of it lives in [`base`](images/base/.devcontainer/devcontainer.json), every image inherits it, a project repeats none of it.
+
+### Host credentials
+
+`base` unsets, in `remoteEnv`, the variables VS Code uses to hand host access to the container:
+
+| Variable                                                       | Reaches                                           |
+| :------------------------------------------------------------- | :------------------------------------------------ |
+| `SSH_AUTH_SOCK`                                                | The host SSH agent and its keys                   |
+| `GPG_AGENT_INFO`                                               | The host GPG agent, which signs commits           |
+| `GIT_ASKPASS`, `VSCODE_GIT_ASKPASS_*`, `VSCODE_GIT_IPC_HANDLE` | The host git credentials, through VS Code         |
+| `VSCODE_IPC_HOOK_CLI`, `BROWSER`                               | The VS Code window and the host browser           |
+| `REMOTE_CONTAINERS_IPC`, `REMOTE_CONTAINERS_SOCKETS`           | The sockets the Dev Containers extension forwards |
+| `REMOTE_CONTAINERS_DISPLAY_SOCK`, `WAYLAND_DISPLAY`            | The host display                                  |
+
+`dev.containers.dockerCredentialHelper: false` in `base` completes it: the host Docker registry logins are not forwarded.
+
+The host `~/.gitconfig` is copied, so commits carry your identity.
+Its credential helpers cannot reach the host from the container, git authenticates with the `gh` token.
+
+A project's `remoteEnv` adds to the image's, variable by variable, so it never sets one of these back.
+
+> [!WARNING]
+> Unsetting a variable hides a socket, it does not remove it.
+> The forwarded sockets still sit in `/tmp`, a process that looks for them can use them.
+> `SSH_AUTH_SOCK=$(ls /tmp/vscode-ssh-auth-*.sock) ssh-add -l` lists the host's SSH keys.
+
+### SSH keys
+
+The Dev Containers extension forwards the host SSH agent whenever VS Code starts with one, the container cannot refuse it.
+The keys are protected on the host, with one of:
+
+- An agent that asks before each use: `ssh-add -c <key>`, which needs an `ssh-askpass` program, or an agent like 1Password or Secretive.
+- A hardware key, created with `ssh-keygen -t ed25519-sk`: each use needs a touch.
+- No agent at all: quit VS Code, then start it with `env -u SSH_AUTH_SOCK code`, nothing is forwarded.
+
+`SSH_AUTH_SOCK=$(ls /tmp/vscode-ssh-auth-*.sock) ssh -T git@github.com`, run in the container, checks it: it prompts on the host, or finds no socket.
+
+### GitHub
+
+- Git pushes and pulls with the `gh` token, not the host's credentials.
+- Each project logs in once, with its own token, kept in a volume no other project mounts, see [`gh-feature`](features/gh-feature/readme.md).
+
+### Shared between projects
+
+Every container reads and writes these volumes:
+
+| Volume                            | Holds                                               |
+| :-------------------------------- | :-------------------------------------------------- |
+| `devcontainers-shared-claude`     | The Claude Code login, settings, history, plugins   |
+| `devcontainers-shared-pnpm`       | The pnpm global binaries and, by default, its store |
+| `devcontainers-shared-playwright` | The Playwright browsers                             |
+
+- A compromised project reaches the Claude Code login of every other one.
+- `CONTEXT7_API_KEY` is forwarded from the host to every container.
+
 ## Publishing
 
-[`publish.yml`](.github/workflows/publish.yml) runs on every push to `main` that touches `features/` or `images/`, or by hand.
+[`publish.yml`](.github/workflows/publish.yml) runs on every push to `main` that touches `features/` or `images/`, every Monday, or by hand.
 
 - Features are published to `ghcr.io/neblens/devcontainers/<id>`, under the `version` of their `devcontainer-feature.json`.
-- Images are built for `linux/amd64` and `linux/arm64`, then tagged `latest`, `sha-<commit>` and the language version they ship:
+- Images are built natively on an amd64 and an arm64 runner, pushed as `sha-<commit>-<arch>`, then joined and tagged `latest`, `sha-<commit>` and the language version they ship:
 
-  | Image  | Tags, for example        |
-  | :----- | :----------------------- |
-  | `go`   | `1.27.5`, `1.27`         |
-  | `node` | `26.14.0`, `26.14`, `26` |
+  | Image      | Tags, for example        |
+  | :--------- | :----------------------- |
+  | `go`       | `1.27.5`, `1.27`         |
+  | `go-astro` | `1.27.5`, `1.27`         |
+  | `node`     | `26.14.0`, `26.14`, `26` |
 
+- Image builds reuse the layers of the published `latest`, the Monday run builds without cache so upstream updates land.
 - Packages are public.
   GHCR creates a package as private, so each new package is made public once by hand: package settings, "Change visibility".
   The `visibility` job fails, with a link to the settings, until every package is public.
@@ -84,7 +146,7 @@ volumes:
 
 A change to a feature is tested by rebuilding the container, "Dev Containers: Rebuild Container".
 
-On every pull request, [`test.yml`](.github/workflows/test.yml) runs `pnpm check`, validates the features, builds the images and runs [`scripts/test-image.sh`](scripts/test-image.sh) on each.
+On every pull request, [`test.yml`](.github/workflows/test.yml) runs `pnpm check`, validates the features, builds the images on amd64 and arm64 and runs [`scripts/test-image.sh`](scripts/test-image.sh) on each.
 
 ## License
 

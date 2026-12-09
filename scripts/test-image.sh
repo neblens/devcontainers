@@ -27,14 +27,14 @@ check "runs as code, UID 1000" sh -c '[ "$(id -un)" = code ] && [ "$(id -u)" = 1
 check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
 check "claude" claude --version
 check "gh" gh --version
-[ "$image" != go ] || check "go" go version
-# Every language image ships node-feature.
-[ "$image" = base ] || {
+case "$image" in go | go-astro) check "go" go version ;; esac
+case "$image" in node | go-astro)
 	check "node" node --version
 	check "pnpm" pnpm --version
 	check "PNPM_HOME" sh -c '[ "$PNPM_HOME" = /mnt/pnpm ]'
 	check "remoteEnv adds node_modules/.bin" sh -c 'echo "$PATH" | grep -q node_modules/.bin'
-}
+	;;
+esac
 
 docker ps -aq --filter "label=devcontainer.local_folder=$workspace" | xargs -r docker rm -f >/dev/null
 exit $status

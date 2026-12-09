@@ -37,7 +37,8 @@ paths:
 ## Images
 
 - An image is a `devcontainer.json` without a dockerfile.
+- Each image has a `readme.md` beside its `.devcontainer/`, linked from the `README.md` images table.
 - What every container shares, user, `remoteEnv`, settings, goes in `images/base`.
-- Other images start from `ghcr.io/neblens/devcontainers/base:latest`.
+- Other images start from `ghcr.io/neblens/devcontainers/base:latest`, or from the image they extend, named `<image>-<addition>` so the scripts build it after its parent.
 - An image references this repo's features as `ghcr.io/neblens/devcontainers/<id>:1`: the CLI rejects a local one outside the workspace's `.devcontainer/`.
-- A new image gets a `case` in `scripts/publish-images.sh`, reading its language version from the built image, and one in `scripts/test-image.sh`.
+- A new image gets a `case` in `scripts/merge-images.sh`, reading its language version from the built image, and one in `scripts/test-image.sh`.

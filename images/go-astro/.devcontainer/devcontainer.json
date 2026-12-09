@@ -1,0 +1,10 @@
+{
+	"name": "Go and Astro",
+	"image": "ghcr.io/neblens/devcontainers/go:latest",
+	"remoteEnv": {
+		"PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/node_modules/.bin"
+	},
+	"features": {
+		"ghcr.io/neblens/devcontainers/astro-feature:1": {}
+	}
+}

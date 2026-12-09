@@ -8,6 +8,8 @@ The image metadata also carries:
 - the `remoteEnv` that re-asserts `PATH`, forwards `CONTEXT7_API_KEY` and drops the host sockets and credential helpers;
 - the VS Code settings that keep host git and Docker credentials out.
 
+What each one keeps out, and what still gets through, is in [Security](../../README.md#security).
+
 A container built on it gets all of that without repeating it in its `devcontainer.json`.
 Languages come from features: `ghcr.io/devcontainers/features/go`, or this repository's `node-feature`.
 
