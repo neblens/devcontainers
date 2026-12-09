@@ -15,15 +15,25 @@ status=0
 check() {
 	local name=$1
 	shift
-	if devcontainer exec --workspace-folder "$workspace" "$@" >/dev/null 2>&1; then
+	local output
+	if output=$(devcontainer exec --workspace-folder "$workspace" "$@" 2>&1); then
 		echo "ok   $image: $name"
 	else
 		echo "FAIL $image: $name"
+		echo "$output"
 		status=1
 	fi
 }
 
-check "runs as code, UID 1000" sh -c '[ "$(id -un)" = code ] && [ "$(id -u)" = 1000 ]'
+# devcontainer up gives code the host user's UID on Linux, the image's own UID is read without it.
+uid=$(docker run --rm "$ref" id -u code)
+if [ "$uid" = 1000 ]; then
+	echo "ok   $image: code has UID 1000 in the image"
+else
+	echo "FAIL $image: code has UID $uid in the image"
+	status=1
+fi
+check "runs as code" sh -c '[ "$(id -un)" = code ]'
 check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
 check "claude" claude --version
 check "gh" gh --version
