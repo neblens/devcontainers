@@ -42,7 +42,6 @@ case "$image" in go | go-astro) check "go" go version ;; esac
 case "$image" in node | go-astro)
 	check "node" node --version
 	check "pnpm" pnpm --version
-	check "PNPM_HOME" sh -c '[ "$PNPM_HOME" = /mnt/pnpm ]'
 	check "remoteEnv adds node_modules/.bin" sh -c 'echo "$PATH" | grep -q node_modules/.bin'
 	;;
 esac

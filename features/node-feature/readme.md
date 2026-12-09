@@ -7,12 +7,7 @@ The Node.js version is set in `dependsOn`, a feature cannot pass its own options
 
 ## What is kept between rebuilds
 
-| Folder                   | Stored in                          | Shared with             |
-| :----------------------- | :--------------------------------- | :---------------------- |
-| `/mnt/pnpm`, `PNPM_HOME` | volume `devcontainers-shared-pnpm` | all your dev containers |
+Nothing: the package store and global binaries live in the container and are lost on rebuild.
 
-`PNPM_HOME` holds the global binaries and, unless the repository sets `storeDir`, the package store.
-The store sits on another file system than the bind-mounted repository, so pnpm copies packages instead of hardlinking them.
-A repository that wants hardlinks sets `storeDir: node_modules/.pnpm-store` in `pnpm-workspace.yaml`, as this one does.
-
-With Docker Compose, the shared volume is only shared if the compose file names it, see [the README](../../README.md#with-docker-compose).
+pnpm only hardlinks packages from a store on the same file system as `node_modules`, the default store sits on another one than the bind-mounted repository, so pnpm copies them.
+A repository sets `storeDir: node_modules/.pnpm-store` in `pnpm-workspace.yaml` to get hardlinks, as this one does.
