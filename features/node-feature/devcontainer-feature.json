@@ -1,24 +1,13 @@
 {
 	"id": "node-feature",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "Node.js and pnpm",
-	"description": "The official node feature, with pnpm, a shared PNPM_HOME and pnpm install on create.",
+	"description": "The official node feature, with pnpm and pnpm install on create.",
 	"dependsOn": {
 		"ghcr.io/devcontainers/features/node:1": {
 			"version": "26"
 		}
 	},
 	"postCreateCommand": "/usr/local/share/node-feature/post-create.sh",
-	"mounts": [
-		{
-			"type": "volume",
-			"source": "devcontainers-shared-pnpm",
-			"target": "/mnt/pnpm"
-		}
-	],
-	"containerEnv": {
-		"PNPM_HOME": "/mnt/pnpm",
-		"PATH": "${PATH}:/mnt/pnpm/bin"
-	},
 	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"]
 }

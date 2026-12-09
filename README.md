@@ -56,8 +56,6 @@ A Compose-based repository declares them with a fixed name in its compose file:
 volumes:
   devcontainers-shared-claude:
     name: devcontainers-shared-claude
-  devcontainers-shared-pnpm:
-    name: devcontainers-shared-pnpm
   devcontainers-shared-playwright:
     name: devcontainers-shared-playwright
 ```
@@ -112,11 +110,10 @@ The keys are protected on the host, with one of:
 
 Every container reads and writes these volumes:
 
-| Volume                            | Holds                                               |
-| :-------------------------------- | :-------------------------------------------------- |
-| `devcontainers-shared-claude`     | The Claude Code login, settings, history, plugins   |
-| `devcontainers-shared-pnpm`       | The pnpm global binaries and, by default, its store |
-| `devcontainers-shared-playwright` | The Playwright browsers                             |
+| Volume                            | Holds                                             |
+| :-------------------------------- | :------------------------------------------------ |
+| `devcontainers-shared-claude`     | The Claude Code login, settings, history, plugins |
+| `devcontainers-shared-playwright` | The Playwright browsers                           |
 
 - A compromised project reaches the Claude Code login of every other one.
 - `CONTEXT7_API_KEY` is forwarded from the host to every container.
