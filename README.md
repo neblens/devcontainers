@@ -27,12 +27,13 @@
 
 ## Images
 
-| Image                                   | Adds                                                                                       |
-| :-------------------------------------- | :----------------------------------------------------------------------------------------- |
-| [`base`](images/base/readme.md)         | Debian trixie slim, the `code` user, zsh, `remoteEnv`, `claude-code-feature`, `gh-feature` |
-| [`go`](images/go/readme.md)             | `base`, Go 1.27                                                                            |
-| [`go-astro`](images/go-astro/readme.md) | `go`, `astro-feature`                                                                      |
-| [`node`](images/node/readme.md)         | `base`, `node-feature`                                                                     |
+| Image                                     | Adds                                                                                       |
+| :---------------------------------------- | :----------------------------------------------------------------------------------------- |
+| [`base`](images/base/readme.md)           | Debian trixie slim, the `code` user, zsh, `remoteEnv`, `claude-code-feature`, `gh-feature` |
+| [`go`](images/go/readme.md)               | `base`, Go 1.27                                                                            |
+| [`go-astro`](images/go-astro/readme.md)   | `go`, `astro-feature`                                                                      |
+| [`go-docker`](images/go-docker/readme.md) | `go`, Docker in Docker                                                                     |
+| [`node`](images/node/readme.md)           | `base`, `node-feature`                                                                     |
 
 A repository uses one in its `.devcontainer/devcontainer.json`:
 
@@ -129,11 +130,12 @@ Every container reads and writes these volumes:
   - the language version it ships;
   - each image version joined to each language version: `1-26`, `1.2-26.14`, `1.2.3-26.14.0`, ...
 
-  | Image      | Language tags, for example | Combined, for example    |
-  | :--------- | :------------------------- | :----------------------- |
-  | `go`       | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
-  | `go-astro` | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
-  | `node`     | `26.14.0`, `26.14`, `26`   | `1-26`, `1.2.3-26.14.0`  |
+  | Image       | Language tags, for example | Combined, for example    |
+  | :---------- | :------------------------- | :----------------------- |
+  | `go`        | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
+  | `go-astro`  | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
+  | `go-docker` | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
+  | `node`      | `26.14.0`, `26.14`, `26`   | `1-26`, `1.2.3-26.14.0`  |
 
 - A pull request that changes an image raises its `version`, the `versions` job fails otherwise.
 - `sha-<commit>` is the only tag that never moves: the Monday build pushes upstream updates under the same version.
