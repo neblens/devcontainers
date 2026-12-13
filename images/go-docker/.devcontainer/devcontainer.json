@@ -1,0 +1,10 @@
+{
+	"name": "Go and Docker",
+	"image": "ghcr.io/neblens/devcontainers/go:1",
+	"features": {
+		// Debian trixie ships no moby packages, Docker CE instead.
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {
+			"moby": false
+		}
+	}
+}

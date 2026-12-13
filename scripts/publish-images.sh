@@ -8,7 +8,7 @@ registry="ghcr.io/${GITHUB_REPOSITORY,,}"
 sha="sha-${GITHUB_SHA::7}"
 arch=$(docker version -f '{{.Server.Arch}}')
 
-# Tagged locally as the published latest and major, so the images that extend it find it: base first, then ls order, go before go-astro.
+# Tagged locally as the published latest and major, so the images that extend it find it: base first, then ls order, go before go-astro and go-docker.
 for image in base $(ls images | grep -vx base); do
 	ref="$registry/$image"
 	cache=(--cache-from "type=registry,ref=$ref:latest")

@@ -38,7 +38,9 @@ check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
 check "git aliases" grep -q "alias g=git" /home/code/.zshrc
 check "claude" claude --version
 check "gh" gh --version
-case "$image" in go | go-astro) check "go" go version ;; esac
+case "$image" in go | go-astro | go-docker) check "go" go version ;; esac
+# The daemon starts in the background with the container.
+case "$image" in go-docker) check "docker" timeout 60 sh -c 'until docker info >/dev/null 2>&1; do sleep 1; done' ;; esac
 case "$image" in node | go-astro)
 	check "node" node --version
 	check "pnpm" pnpm --version
