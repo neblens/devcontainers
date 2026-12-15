@@ -1,0 +1,9 @@
+{
+	"name": "Go, Astro and Python",
+	"image": "ghcr.io/neblens/devcontainers/go-astro:1",
+	"features": {
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "3.15"
+		}
+	}
+}

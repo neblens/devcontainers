@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Joins the amd64 and arm64 builds of every image under its commit, then tags it latest, with its version, its language version and both combined.
 
 set -euo pipefail
 
@@ -14,7 +13,7 @@ for image in base $(ls images | grep -vx base); do
 	versions="$version ${version%.*} ${version%%.*}"
 
 	case "$image" in
-	go | go-astro | go-docker)
+	go | go-astro | go-astro-python | go-docker)
 		language=$(docker run --rm "$ref:$sha" go env GOVERSION)
 		language=${language#go}
 		languages="$language ${language%.*}"
