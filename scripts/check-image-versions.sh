@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Fails a pull request that changes an image without raising the version in its manifest.json.
 
 set -euo pipefail
 
