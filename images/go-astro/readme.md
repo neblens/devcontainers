@@ -1,14 +1,12 @@
 # Go and Astro image
 
-[`go`](../go/readme.md) with this repository's [`astro-feature`](../../features/astro-feature/readme.md), for a Go project with an Astro or Starlight site.
+[`go-node`](../go-node/readme.md) with this repository's [`astro-feature`](../../features/astro-feature/readme.md), for a Go project with an Astro or Starlight site.
+`go-node` brings Node.js 26, pnpm and `node_modules/.bin` in `PATH`.
 
 `astro-feature` brings:
 
-- Node.js 26 and pnpm, from [`node-feature`](../../features/node-feature/readme.md);
 - Playwright's system libraries and Chromium, from [`playwright-feature`](../../features/playwright-feature/readme.md);
 - the Astro and Biome VS Code extensions.
-
-The image metadata adds `${containerWorkspaceFolder}/node_modules/.bin` to `PATH`, so the site's binaries run without `pnpm exec`.
 
 ## Use
 
@@ -35,7 +33,6 @@ The image version is in [`manifest.json`](manifest.json), its major changes on a
 | :----------------------- | :--------------------------------------- | :---------------------- |
 | `~/.claude`              | volume `devcontainers-shared-claude`     | all your dev containers |
 | `~/.config/gh`           | volume `${devcontainerId}-gh-config`     | nothing                 |
-| `/mnt/pnpm`, `PNPM_HOME` | volume `devcontainers-shared-pnpm`       | all your dev containers |
 | `~/.cache/ms-playwright` | volume `devcontainers-shared-playwright` | all your dev containers |
 
 The Go module and build caches are not kept, a rebuild downloads the modules again.
@@ -50,4 +47,4 @@ devcontainer build --workspace-folder . \
   --image-name ghcr.io/neblens/devcontainers/go-astro:latest
 ```
 
-It starts from `ghcr.io/neblens/devcontainers/go:1`, build [`go`](../go/readme.md#build) first to test a change to it.
+It starts from `ghcr.io/neblens/devcontainers/go-node:1`, build [`go-node`](../go-node/readme.md#build) first to test a change to it.

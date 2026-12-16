@@ -8,7 +8,8 @@ sha="sha-${GITHUB_SHA::7}"
 arch=$(docker version -f '{{.Server.Arch}}')
 
 # Tagged locally as the published latest and major, so the images that extend it find it.
-for image in base $(ls images | grep -vx base); do
+# go-node goes before go-astro, which extends it.
+for image in base go go-node $(ls images | grep -vxE "base|go|go-node"); do
 	ref="$registry/$image"
 	cache=(--cache-from "type=registry,ref=$ref:latest")
 	[ "${NO_CACHE:-}" != true ] || cache=(--no-cache)

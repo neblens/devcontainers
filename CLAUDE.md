@@ -9,6 +9,7 @@
 # Workflow
 
 - Everything is written in English, file names included.
+- A comment says why, never what the code already tells.
 - The pre-commit hook runs Biome on staged files, `pnpm check:fix` applies the safe fixes.
 - A container change is checked by rebuilding it, "Dev Containers: Rebuild Container".
 - A GitHub Actions step calls a script in `scripts/`, never inline bash beyond a single command.

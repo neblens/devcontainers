@@ -1,0 +1,10 @@
+{
+	"name": "Go and Node.js",
+	"image": "ghcr.io/neblens/devcontainers/go:1",
+	"remoteEnv": {
+		"PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/node_modules/.bin"
+	},
+	"features": {
+		"ghcr.io/neblens/devcontainers/node-feature:1": {}
+	}
+}
