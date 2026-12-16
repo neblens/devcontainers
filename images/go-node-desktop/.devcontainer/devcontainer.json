@@ -1,0 +1,17 @@
+{
+	"name": "Go, Node.js and a desktop",
+	"image": "ghcr.io/neblens/devcontainers/go-node:1",
+	"features": {
+		"ghcr.io/devcontainers/features/desktop-lite:1": {}
+	},
+	"portsAttributes": {
+		"5901": {
+			"label": "vnc",
+			"onAutoForward": "ignore"
+		},
+		"6080": {
+			"label": "desktop",
+			"onAutoForward": "ignore"
+		}
+	}
+}
