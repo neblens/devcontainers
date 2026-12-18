@@ -21,6 +21,7 @@
 | :-------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
 | [`claude-code-feature`](features/claude-code-feature/readme.md) | Claude Code, with its config kept across rebuilds                                    |
 | [`gh-feature`](features/gh-feature/readme.md)                   | The GitHub CLI, with its login kept across rebuilds                                  |
+| [`kourou-feature`](features/kourou-feature/readme.md)           | The `kourou` and `kouadm` CLIs, with their profiles kept per project                 |
 | [`node-feature`](features/node-feature/readme.md)               | Node.js 26 and pnpm, with the official `node` feature                                |
 | [`astro-feature`](features/astro-feature/readme.md)             | The Astro and Biome VS Code extensions, with `node-feature` and `playwright-feature` |
 | [`playwright-feature`](features/playwright-feature/readme.md)   | Playwright's system libraries, Chromium on start                                     |
