@@ -2,7 +2,8 @@
 	"name": "Go, Node.js and a desktop",
 	"image": "ghcr.io/neblens/devcontainers/go-node:1",
 	"features": {
-		"ghcr.io/devcontainers/features/desktop-lite:1": {}
+		"ghcr.io/devcontainers/features/desktop-lite:1": {},
+		"ghcr.io/neblens/devcontainers/playwright-feature:1": {}
 	},
 	"portsAttributes": {
 		"5901": {

@@ -5,7 +5,7 @@ set -euo pipefail
 registry="ghcr.io/${GITHUB_REPOSITORY,,}"
 
 # Tagged as the published latest and major, so the images that extend it build on this one.
-# go-node goes before go-astro, which extends it.
+# go-node goes before go-astro, which extends it, ls sorts go-node-desktop before neblens.
 for image in base go go-node $(ls images | grep -vxE "base|go|go-node"); do
 	devcontainer build --workspace-folder . \
 		--config "images/$image/.devcontainer/devcontainer.json" \
