@@ -2,22 +2,34 @@
 
 set -e
 
-if ! command -v go >/dev/null; then
-	echo "kourou-feature needs Go, install the go feature or use an image that has it" >&2
-	exit 1
+RELEASES=https://github.com/neblens/kourou/releases
+
+# Every Kourou release is a pre-release so far, which /releases/latest skips.
+if [ "$VERSION" = latest ]; then
+	VERSION=$(curl -fsSL "https://api.github.com/repos/neblens/kourou/releases?per_page=1" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)
+	[ -n "$VERSION" ] || {
+		echo "kourou-feature could not find the latest Kourou release" >&2
+		exit 1
+	}
 fi
 
-# A throwaway module and build cache, so they stay out of the image layer.
-GO_TMP="$(mktemp -d)"
-export GOPATH="$GO_TMP/gopath" GOCACHE="$GO_TMP/cache" GOFLAGS=-modcacherw GOBIN=/usr/local/bin
+ARCH=$(dpkg --print-architecture)
+DOWNLOAD_PATH=$(mktemp -d)
+cd "$DOWNLOAD_PATH"
 
-go install "github.com/neblens/kourou/cli/kouadm@${VERSION}"
-go install "github.com/neblens/kourou/cli/kourou@${VERSION}"
+curl -fsSLO "$RELEASES/download/$VERSION/SHA256SUMS"
+for cli in kourou kouadm; do
+	archive="${cli}_${VERSION}_linux_${ARCH}.tar.gz"
+	curl -fsSLO "$RELEASES/download/$VERSION/$archive"
+	grep " $archive\$" SHA256SUMS | sha256sum -c -
+	tar -xzf "$archive" --no-same-owner -C /usr/local/bin "$cli"
+done
 
-rm -rf "$GO_TMP"
+cd /
+rm -rf "$DOWNLOAD_PATH"
 
-kouadm help >/dev/null
 kourou help >/dev/null
+kouadm help >/dev/null
 
 # The volumes mount into ~/.config, which must belong to the user, and the profiles hold keys.
 CONFIG_PATH="/home/${_REMOTE_USER}/.config"
