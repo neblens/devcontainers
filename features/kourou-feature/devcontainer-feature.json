@@ -1,0 +1,26 @@
+{
+	"id": "kourou-feature",
+	"version": "1.0.0",
+	"name": "Kourou CLIs",
+	"description": "The kourou and kouadm CLIs, built with Go, with their profiles kept per project.",
+	"options": {
+		"version": {
+			"type": "string",
+			"default": "latest",
+			"description": "The cli module version to install, such as v0.1.0-rc.7, or latest."
+		}
+	},
+	"installsAfter": ["ghcr.io/devcontainers/features/go:1"],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "${devcontainerId}-kourou-config",
+			"target": "/home/code/.config/kourou"
+		},
+		{
+			"type": "volume",
+			"source": "${devcontainerId}-kouadm-config",
+			"target": "/home/code/.config/kouadm"
+		}
+	]
+}
