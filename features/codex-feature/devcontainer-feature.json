@@ -1,0 +1,18 @@
+{
+	"id": "codex-feature",
+	"version": "1.0.0",
+	"name": "Codex",
+	"installsAfter": ["ghcr.io/devcontainers/features/common-utils:1"],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "devcontainers-shared-codex",
+			"target": "/home/code/.codex"
+		}
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": ["openai.chatgpt"]
+		}
+	}
+}
