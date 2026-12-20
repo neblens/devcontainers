@@ -20,6 +20,7 @@
 | Feature                                                         | Installs                                                                             |
 | :-------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
 | [`claude-code-feature`](features/claude-code-feature/readme.md) | Claude Code, with its config kept across rebuilds                                    |
+| [`codex-feature`](features/codex-feature/readme.md)             | Codex, with its config kept across rebuilds                                          |
 | [`gh-feature`](features/gh-feature/readme.md)                   | The GitHub CLI, with its login kept across rebuilds                                  |
 | [`kourou-feature`](features/kourou-feature/readme.md)           | The `kourou` and `kouadm` CLIs, with their profiles kept per project                 |
 | [`node-feature`](features/node-feature/readme.md)               | Node.js 26 and pnpm, with the official `node` feature                                |
@@ -62,6 +63,8 @@ A Compose-based repository declares them with a fixed name in its compose file:
 volumes:
   devcontainers-shared-claude:
     name: devcontainers-shared-claude
+  devcontainers-shared-codex:
+    name: devcontainers-shared-codex
   devcontainers-shared-playwright:
     name: devcontainers-shared-playwright
 ```
@@ -119,9 +122,10 @@ Every container reads and writes these volumes:
 | Volume                            | Holds                                             |
 | :-------------------------------- | :------------------------------------------------ |
 | `devcontainers-shared-claude`     | The Claude Code login, settings, history, plugins |
+| `devcontainers-shared-codex`      | The Codex login, config, history, plugins         |
 | `devcontainers-shared-playwright` | The Playwright browsers                           |
 
-- A compromised project reaches the Claude Code login of every other one.
+- A compromised project reaches the Claude Code and Codex logins of every other one.
 - `CONTEXT7_API_KEY` is forwarded from the host to every container.
 
 ## Publishing
