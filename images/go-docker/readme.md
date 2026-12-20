@@ -33,6 +33,7 @@ The image version is in [`manifest.json`](manifest.json), its major changes on a
 | Folder                | Stored in                                          | Shared with             |
 | :-------------------- | :------------------------------------------------- | :---------------------- |
 | `~/.claude`           | volume `devcontainers-shared-claude`               | all your dev containers |
+| `~/.codex`            | volume `devcontainers-shared-codex`                | all your dev containers |
 | `~/.config/gh`        | volume `${devcontainerId}-gh-config`               | nothing                 |
 | `/var/lib/docker`     | volume `dind-var-lib-docker-${devcontainerId}`     | nothing                 |
 | `/var/lib/containerd` | volume `dind-var-lib-containerd-${devcontainerId}` | nothing                 |

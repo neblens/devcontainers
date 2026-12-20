@@ -30,6 +30,7 @@ The image version is in [`manifest.json`](manifest.json), its major changes on a
 | Folder                   | Stored in                                | Shared with             |
 | :----------------------- | :--------------------------------------- | :---------------------- |
 | `~/.claude`              | volume `devcontainers-shared-claude`     | all your dev containers |
+| `~/.codex`               | volume `devcontainers-shared-codex`      | all your dev containers |
 | `~/.config/gh`           | volume `${devcontainerId}-gh-config`     | nothing                 |
 | `~/.cache/ms-playwright` | volume `devcontainers-shared-playwright` | all your dev containers |
 

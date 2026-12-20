@@ -37,6 +37,7 @@ check "runs as code" sh -c '[ "$(id -un)" = code ]'
 check "zsh is the login shell" sh -c 'getent passwd code | grep -q "zsh$"'
 check "git aliases" grep -q "alias g=git" /home/code/.zshrc
 check "claude" claude --version
+check "codex" codex --version
 check "gh" gh --version
 case "$image" in go | go-*) check "go" go version ;; esac
 # The daemon starts in the background with the container.
