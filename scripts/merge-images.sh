@@ -13,7 +13,7 @@ for image in base $(ls images | grep -vx base); do
 	versions="$version ${version%.*} ${version%%.*}"
 
 	case "$image" in
-	go | go-* | neblens)
+	go | go-*)
 		language=$(docker run --rm "$ref:$sha" go env GOVERSION)
 		language=${language#go}
 		languages="$language ${language%.*}"
