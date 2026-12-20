@@ -1,7 +1,0 @@
-{
-	"name": "Neblens",
-	"image": "ghcr.io/neblens/devcontainers/go-node-desktop:1",
-	"features": {
-		"ghcr.io/neblens/devcontainers/kourou-feature:1": {}
-	}
-}

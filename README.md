@@ -38,7 +38,6 @@
 | [`go-docker`](images/go-docker/readme.md)               | `go`, Docker in Docker                                                                     |
 | [`go-node`](images/go-node/readme.md)                   | `go`, `node-feature`                                                                       |
 | [`go-node-desktop`](images/go-node-desktop/readme.md)   | `go-node`, `playwright-feature`, a lightweight desktop                                     |
-| [`neblens`](images/neblens/readme.md)                   | `go-node-desktop`, `kourou-feature`                                                        |
 | [`node`](images/node/readme.md)                         | `base`, `node-feature`                                                                     |
 
 A repository uses one in its `.devcontainer/devcontainer.json`:
@@ -145,7 +144,6 @@ Every container reads and writes these volumes:
   | `go-docker`        | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
   | `go-node`          | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
   | `go-node-desktop`  | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
-  | `neblens`          | `1.27.5`, `1.27`           | `1-1.27`, `1.2.3-1.27.5` |
   | `node`             | `26.14.0`, `26.14`, `26`   | `1-26`, `1.2.3-26.14.0`  |
 
 - A pull request that changes an image raises its `version`, the `versions` job fails otherwise.
