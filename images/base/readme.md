@@ -1,6 +1,6 @@
 # Base image
 
-Debian trixie slim with the `code` user, UID 1000, zsh and the common tools from `common-utils`, plus Claude Code and the GitHub CLI from this repository's `claude-code-feature` and `gh-feature`.
+Debian trixie slim with the `code` user, UID 1000, zsh and the common tools from `common-utils`, plus Claude Code, Codex and the GitHub CLI from this repository's `claude-code-feature`, `codex-feature` and `gh-feature`.
 
 The image metadata also carries:
 

@@ -33,6 +33,7 @@
 			"configureZshAsDefaultShell": true
 		},
 		"ghcr.io/neblens/devcontainers/claude-code-feature:1": {},
+		"ghcr.io/neblens/devcontainers/codex-feature:1": {},
 		"ghcr.io/neblens/devcontainers/gh-feature:1": {}
 	},
 	"customizations": {
