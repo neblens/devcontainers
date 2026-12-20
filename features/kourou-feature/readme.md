@@ -17,7 +17,7 @@ Both come from the archives of a [Kourou release](https://github.com/neblens/kou
 }
 ```
 
-`latest` is the newest release, pre-releases included, resolved when the image is built: the weekly rebuild picks up new releases.
+`latest` is the newest release, pre-releases included, resolved when the container is built: a rebuild picks up new releases, a pinned `version` changes only when edited.
 
 ## Logging in
 
